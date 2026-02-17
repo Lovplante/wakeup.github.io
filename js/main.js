@@ -23,7 +23,22 @@ let cancelbtn = document.getElementById("cancelBtn");
 let stopAlarmbtn = document.getElementById("stopAlarm");
 let alarmSet = document.getElementById("alarmSetText");
 let skipbtn = document.getElementById("skipUpload");
+let fallback = document.getElementById("fallback");
+let fallback2 = document.getElementById("fallback2");
 
+fallback.onclick = async () => {
+    context.resume();
+    console.log(mood);
+    await rnbo.download();
+    rnbo.play(mood);
+    ui.goToStep("AlarmSet", "Alarm");
+}
+
+fallback2.onclick = async () => {
+    context.resume();
+    await rnbo.download();
+    rnbo.play(mood);
+}
     
 recordbtn.onclick = async () => {
     await unlockAudio();
@@ -37,12 +52,9 @@ recordbtn.onclick = async () => {
         rnbo.connectOutput(context.destination);
         recorder.connectInput(micSource);
 
-        } else {
-            // mic ausmachen
-            stream.getTracks().forEach(t => t.stop());
-
-        }
-
+    } else {
+        stream.getTracks().forEach(track => track.stop());
+    }
 
     if (!recorder.isRecording) {
         // 60 sekunden recorden
@@ -122,7 +134,6 @@ let alarmTimeoutId;
 let preloadTimeoutId;
 
 alarmbtn.onclick = async () => {
-
     pullMood();
 
     await context.resume();
@@ -134,7 +145,6 @@ alarmbtn.onclick = async () => {
     // also hier schedulen wir den alarm 
     alarmTimeoutId = alarm.scheduleAlarm(alarmDate, () => {
         context.resume();
-        // OBACHT HIER MUSST DU NOCH MOOD ZU MOOD VON ANDERE DING MACHEN
         console.log(mood);
         rnbo.play(mood);
         ui.goToStep("AlarmSet", "Alarm");
@@ -147,7 +157,6 @@ alarmbtn.onclick = async () => {
     
     // hier schedulen wir den download vor dem alarm
     preloadTimeoutId = alarm.scheduleAlarm(new Date(preloadDate), () => {
-
         context.resume();
         rnbo.download();
     }); 
@@ -162,7 +171,6 @@ alarmbtn.onclick = async () => {
         minute:"2-digit"
     });
 }
-
 
 cancelbtn.onclick = async () => {
     if (alarmTimeoutId !== null) clearTimeout(alarmTimeoutId);

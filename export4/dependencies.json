@@ -1,7 +1,7 @@
 [
   {
     "id": "love1",
-    "file": "export4/media/lovey30.wav"
+    "file": "export4/media/lovey15.wav"
   },
   {
     "id": "love2",
@@ -13,7 +13,7 @@
   },
   {
     "id": "none1",
-    "file": "export4/media/neutral30.wav"
+    "file": "export4/media/neutral15.wav"
   },
   {
     "id": "none2",
@@ -25,7 +25,7 @@
   },
   {
     "id": "goof1",
-    "file": "export4/media/goofy30.wav"
+    "file": "export4/media/goofy15.wav"
   },
   {
     "id": "goof2",

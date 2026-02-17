@@ -55,6 +55,20 @@ button {
     /* min-width: none; */
 }
 
+#fallback {
+    background: none;
+    border: none;
+    padding: 0;
+    color: transparent;
+}
+
+#fallback2 {
+    background: none;
+    border: none;
+    padding: 0;
+    color: transparent;
+}
+
 @media (hover: hover) and (pointer: fine) {
     button:hover {
         background: rgba(0, 0, 0, 0.05);

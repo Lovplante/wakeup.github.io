@@ -24,8 +24,6 @@ let stopAlarmbtn = document.getElementById("stopAlarm");
 let alarmSet = document.getElementById("alarmSetText");
 let skipbtn = document.getElementById("skipUpload");
 
-
-
     
 recordbtn.onclick = async () => {
     await unlockAudio();
@@ -39,12 +37,7 @@ recordbtn.onclick = async () => {
         rnbo.connectOutput(context.destination);
         recorder.connectInput(micSource);
 
-        } else {
-            // mic ausmachen
-            stream.getTracks().forEach(t => t.stop());
-
-        }
-
+    } 
 
     if (!recorder.isRecording) {
         // 60 sekunden recorden
@@ -125,7 +118,7 @@ let preloadTimeoutId;
 
 alarmbtn.onclick = async () => {
 
-    pullMood();
+    keepAlive();
 
     await context.resume();
     
@@ -149,7 +142,7 @@ alarmbtn.onclick = async () => {
     
     // hier schedulen wir den download vor dem alarm
     preloadTimeoutId = alarm.scheduleAlarm(new Date(preloadDate), () => {
-
+        pullMood();
         context.resume();
         rnbo.download();
     }); 
@@ -165,6 +158,13 @@ alarmbtn.onclick = async () => {
     });
 }
 
+function keepAlive() {
+    const osc = context.createOscillator();
+    const gain = context.createGain();
+    gain.gain.value = 0.0001; // basically silent
+    osc.connect(gain).connect(context.destination);
+    osc.start();
+}
 
 cancelbtn.onclick = async () => {
     if (alarmTimeoutId !== null) clearTimeout(alarmTimeoutId);
